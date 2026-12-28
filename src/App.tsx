@@ -5,6 +5,7 @@ import { MemoriesGallery } from './components/MemoriesGallery';
 import { PersonalLetter } from './components/PersonalLetter';
 import { VideoExperience } from './components/VideoExperience';
 import { InteractiveSurprise } from './components/InteractiveSurprise';
+import { BirthdayKeepsake } from './components/BirthdayKeepsake';
 import { FinalScreen } from './components/FinalScreen';
 import { MobileNav } from './components/MobileNav';
 
@@ -46,6 +47,7 @@ export function App() {
           <PersonalLetter />
           <VideoExperience />
           <InteractiveSurprise />
+          <BirthdayKeepsake />
           <FinalScreen
             onReplay={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           />
