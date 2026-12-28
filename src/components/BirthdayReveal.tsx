@@ -1,9 +1,44 @@
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { FloatingParticles } from './FloatingParticles';
 import { AmbientAudioPlayer } from './AmbientAudioPlayer';
 
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
 export function BirthdayReveal() {
+  const prefersReduced = useReducedMotion();
+  const targetName = 'SELINA';
+  const [displayName, setDisplayName] = useState(targetName);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setDisplayName(targetName);
+      return;
+    }
+    let frame = 0;
+    const totalFrames = 14;
+    const interval = window.setInterval(() => {
+      frame += 1;
+      if (frame >= totalFrames) {
+        setDisplayName(targetName);
+        window.clearInterval(interval);
+        return;
+      }
+      const resolvedCount = Math.floor((frame / totalFrames) * targetName.length);
+      setDisplayName(
+        targetName
+          .split('')
+          .map((ch, idx) =>
+            idx < resolvedCount
+              ? ch
+              : SCRAMBLE_CHARS[(frame + idx * 5) % SCRAMBLE_CHARS.length]
+          )
+          .join('')
+      );
+    }, 45);
+    return () => window.clearInterval(interval);
+  }, [prefersReduced]);
   return (
     <section
       id="reveal"
@@ -46,7 +81,7 @@ export function BirthdayReveal() {
           <span className="block text-xl font-normal tracking-[0.22em] text-[#785A60] uppercase sm:text-2xl">
             HAPPY BIRTHDAY
           </span>
-          <span className="mt-2 block italic text-[#6E2E3B]">SELINA</span>
+          <span className="mt-2 block italic text-[#6E2E3B]">{displayName}</span>
         </motion.h1>
 
         <motion.p

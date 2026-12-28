@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Film,
   Maximize2,
@@ -11,7 +11,13 @@ import {
 import { BIRTHDAY_VIDEOS } from '../data/media';
 
 export function VideoExperience() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const filmstripX = useTransform(scrollYProgress, [0, 1], ['4%', '-8%']);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -71,7 +77,11 @@ export function VideoExperience() {
   };
 
   return (
-    <section id="video" className="mx-auto max-w-5xl px-6 py-24 sm:py-32">
+    <section
+      ref={sectionRef}
+      id="video"
+      className="mx-auto max-w-5xl overflow-hidden px-6 py-24 sm:py-32"
+    >
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -191,7 +201,10 @@ export function VideoExperience() {
       </motion.div>
 
       {BIRTHDAY_VIDEOS.length > 1 && (
-        <div className="mx-auto mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-3">
+        <motion.div
+          style={{ x: filmstripX }}
+          className="mx-auto mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-3"
+        >
           {BIRTHDAY_VIDEOS.map((video, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -218,7 +231,7 @@ export function VideoExperience() {
               </button>
             );
           })}
-        </div>
+        </motion.div>
       )}
     </section>
   );

@@ -32,10 +32,11 @@ function PhotoCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24, rotateY: -12, rotateX: 5 }}
+      whileInView={{ opacity: 1, y: 0, rotateY: 0, rotateX: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay: (index % 3) * 0.1 }}
+      transition={{ duration: 0.8, delay: (index % 3) * 0.1 }}
+      style={{ transformPerspective: 900 }}
       className={`group relative overflow-hidden rounded-2xl border border-[#EBBAC5]/45 bg-[#FFFDFB] p-3 shadow-sm transition-all duration-500 hover:shadow-xl hover:shadow-[#6E2E3B]/10 ${tiltClass}`}
     >
       <button
