@@ -1,25 +1,21 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import { FloatingParticles } from './FloatingParticles';
 
-interface IntroScreenProps {
-  onOpen: () => void;
-}
-
-export function IntroScreen({ onOpen }: IntroScreenProps) {
+export function IntroScreen() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 950);
+    const timer = window.setTimeout(() => setReady(true), 850);
     return () => window.clearTimeout(timer);
   }, []);
 
   return (
     <motion.section
-      key="intro"
+      id="intro"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.03, filter: 'blur(6px)' }}
       transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
       className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#FDF8F4] via-[#FBF1F3] to-[#F7DCE2]/60 px-6 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-center"
     >
@@ -37,7 +33,7 @@ export function IntroScreen({ onOpen }: IntroScreenProps) {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.4 }}
             className="relative z-10 flex flex-col items-center gap-4"
           >
             <span className="font-display text-4xl italic text-[#6E2E3B]">
@@ -47,7 +43,7 @@ export function IntroScreen({ onOpen }: IntroScreenProps) {
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: '0%' }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full bg-[#6E2E3B]"
               />
             </div>
@@ -72,7 +68,7 @@ export function IntroScreen({ onOpen }: IntroScreenProps) {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 0.8, delay: 0.35 }}
               className="mt-4 font-serif-body text-2xl italic text-[#785A60] sm:text-3xl"
             >
               A little something made just for you...
@@ -81,7 +77,7 @@ export function IntroScreen({ onOpen }: IntroScreenProps) {
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.55 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
               className="mt-2 text-xs font-medium tracking-[0.22em] text-[#C68B97] uppercase"
             >
               From Roshab, with love.
@@ -91,19 +87,15 @@ export function IntroScreen({ onOpen }: IntroScreenProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="mt-10"
+              className="mt-12 flex flex-col items-center gap-3"
             >
-              <button
-                type="button"
-                onClick={onOpen}
-                className="group relative inline-flex min-h-[48px] items-center justify-center gap-2.5 overflow-hidden rounded-full border border-[#6E2E3B]/20 bg-[#6E2E3B] px-8 py-3.5 text-sm font-medium tracking-[0.12em] text-[#FFFDFB] shadow-lg shadow-[#6E2E3B]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5A232E] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6E2E3B] active:scale-[0.98] cursor-pointer"
+              <a
+                href="#reveal"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-[#6E2E3B]/20 bg-[#6E2E3B] px-8 py-3.5 text-sm font-medium tracking-[0.12em] text-[#FFFDFB] shadow-lg shadow-[#6E2E3B]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5A232E] hover:shadow-xl"
               >
-                <span className="relative z-10">open your surprise ♡</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                />
-              </button>
+                <span>scroll to begin ♡</span>
+                <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+              </a>
             </motion.div>
           </motion.div>
         )}

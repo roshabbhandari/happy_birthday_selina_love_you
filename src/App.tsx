@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import { IntroScreen } from './components/IntroScreen';
 import { BirthdayReveal } from './components/BirthdayReveal';
 import { MemoriesGallery } from './components/MemoriesGallery';
@@ -10,8 +9,6 @@ import { FinalScreen } from './components/FinalScreen';
 import { MobileNav } from './components/MobileNav';
 
 export function App() {
-  const [opened, setOpened] = useState(false);
-
   const isUnknownRoute =
     typeof window !== 'undefined' &&
     window.location.pathname !== '/' &&
@@ -39,40 +36,21 @@ export function App() {
     );
   }
 
-  const handleOpen = () => {
-    setOpened(true);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-dvh bg-[#FDF8F4] text-[#3B262B]">
-        <AnimatePresence mode="wait">
-          {!opened ? (
-            <IntroScreen key="intro" onOpen={handleOpen} />
-          ) : (
-            <motion.main
-              key="experience"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="pb-20"
-            >
-              <BirthdayReveal />
-              <MemoriesGallery />
-              <PersonalLetter />
-              <VideoExperience />
-              <InteractiveSurprise />
-              <FinalScreen
-                onReplay={() => {
-                  setOpened(false);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              />
-              <MobileNav />
-            </motion.main>
-          )}
-        </AnimatePresence>
+        <main className="pb-20">
+          <IntroScreen />
+          <BirthdayReveal />
+          <MemoriesGallery />
+          <PersonalLetter />
+          <VideoExperience />
+          <InteractiveSurprise />
+          <FinalScreen
+            onReplay={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          />
+          <MobileNav />
+        </main>
       </div>
     </MotionConfig>
   );

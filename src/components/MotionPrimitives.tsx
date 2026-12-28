@@ -3,6 +3,52 @@ import { motion } from 'framer-motion';
 
 export const CINEMATIC_EASE = [0.22, 1, 0.36, 1] as const;
 
+export const scrollVariants = {
+  cinematicReveal: {
+    hidden: { opacity: 0, y: 22 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.75, ease: CINEMATIC_EASE },
+    },
+  },
+  fadeUp: {
+    hidden: { opacity: 0, y: 16 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.65, ease: CINEMATIC_EASE },
+    },
+  },
+  fadeIn: {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.7 } },
+  },
+  imageMaskReveal: {
+    hidden: { opacity: 0, clipPath: 'inset(8% 0% 8% 0% round 20px)' },
+    visible: {
+      opacity: 1,
+      clipPath: 'inset(0% 0% 0% 0% round 20px)',
+      transition: { duration: 0.85, ease: CINEMATIC_EASE },
+    },
+  },
+  staggerContainer: {
+    hidden: {},
+    visible: {
+      transition: { staggerChildren: 0.12, delayChildren: 0.08 },
+    },
+  },
+  signatureReveal: {
+    hidden: { opacity: 0, y: 8, clipPath: 'inset(0 100% 0 0)' },
+    visible: {
+      opacity: 1,
+      y: 0,
+      clipPath: 'inset(0 0% 0 0)',
+      transition: { duration: 0.95, ease: CINEMATIC_EASE },
+    },
+  },
+};
+
 export function StorySection({
   id,
   children,
