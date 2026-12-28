@@ -31,8 +31,10 @@ export function VideoExperience() {
     const video = videoRef.current;
     if (!video || hasError) return;
     if (video.paused) {
-      void video.play();
-      setIsPlaying(true);
+      void video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     } else {
       video.pause();
       setIsPlaying(false);
@@ -189,21 +191,33 @@ export function VideoExperience() {
       </motion.div>
 
       {BIRTHDAY_VIDEOS.length > 1 && (
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-          {BIRTHDAY_VIDEOS.map((video, idx) => (
-            <button
-              key={video.id}
-              type="button"
-              onClick={() => selectVideo(idx)}
-              className={`rounded-full px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-all cursor-pointer ${
-                idx === activeIndex
-                  ? 'bg-[#6E2E3B] text-[#FFFDFB] shadow-md shadow-[#6E2E3B]/15'
-                  : 'border border-[#EBBAC5]/70 bg-[#FFFDFB] text-[#785A60] hover:border-[#C68B97] hover:text-[#6E2E3B]'
-              }`}
-            >
-              {video.title}
-            </button>
-          ))}
+        <div className="mx-auto mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-3">
+          {BIRTHDAY_VIDEOS.map((video, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={video.id}
+                type="button"
+                onClick={() => selectVideo(idx)}
+                className={`group flex min-h-[56px] flex-col items-start justify-center rounded-2xl border px-4 py-3 text-left transition-all cursor-pointer ${
+                  isActive
+                    ? 'border-[#6E2E3B] bg-[#6E2E3B] text-[#FFFDFB] shadow-md shadow-[#6E2E3B]/15'
+                    : 'border-[#EBBAC5]/70 bg-[#FFFDFB] text-[#3B262B] hover:border-[#C68B97] hover:bg-[#FBF1F3]'
+                }`}
+              >
+                <span
+                  className={`text-[10px] font-medium tracking-[0.2em] uppercase ${
+                    isActive ? 'text-[#F7DCE2]' : 'text-[#C68B97]'
+                  }`}
+                >
+                  0{idx + 1}
+                </span>
+                <span className="mt-0.5 font-display text-sm font-medium">
+                  {video.title}
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
     </section>

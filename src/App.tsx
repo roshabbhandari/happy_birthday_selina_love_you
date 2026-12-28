@@ -63,7 +63,12 @@ export function App() {
               <PersonalLetter />
               <VideoExperience />
               <InteractiveSurprise />
-              <FinalScreen />
+              <FinalScreen
+                onReplay={() => {
+                  setOpened(false);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
               <MobileNav />
             </motion.main>
           )}
