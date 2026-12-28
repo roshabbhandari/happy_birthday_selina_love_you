@@ -1,0 +1,16 @@
+{
+  "name": "Selina — A Little World",
+  "short_name": "For Selina",
+  "description": "An interactive birthday experience dedicated to Selina.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF8F4",
+  "theme_color": "#FDF8F4",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

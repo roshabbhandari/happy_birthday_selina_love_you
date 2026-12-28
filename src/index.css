@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif-body: "Cormorant Garamond", Georgia, serif;
+  --font-handwriting: "Alex Brush", "Cormorant Garamond", cursive;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #FDF8F4;
+  --color-cream: #FFFDFB;
+  --color-blush: #F7DCE2;
+  --color-blush-deep: #EBBAC5;
+  --color-rose-muted: #C68B97;
+  --color-burgundy: #6E2E3B;
+  --color-ink: #3B262B;
+  --color-ink-muted: #785A60;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FDF8F4;
+    color: #3B262B;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Fluid mobile-first typography */
+.text-fluid-intro {
+  font-size: clamp(2.25rem, 8vw, 4.25rem);
+  line-height: 1.08;
+}
+
+.text-fluid-hero {
+  font-size: clamp(2.5rem, 10vw, 5.5rem);
+  line-height: 1.04;
+}
+
+.text-fluid-section {
+  font-size: clamp(1.875rem, 6vw, 3.25rem);
+  line-height: 1.12;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(110, 46, 59, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #FDF8F4;
+}
+::-webkit-scrollbar-thumb {
+  background: #EBBAC5;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C68B97;
+}
