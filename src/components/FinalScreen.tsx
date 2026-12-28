@@ -49,7 +49,7 @@ export function FinalScreen({ onReplay }: { onReplay?: () => void }) {
         </motion.p>
 
         <p className="mt-3 text-xs font-medium tracking-[0.22em] text-[#785A60] uppercase">
-          A little world made just for you.
+          A little universe, made just for you.
         </p>
 
         {onReplay && (

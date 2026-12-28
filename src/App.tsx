@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { IntroScreen } from './components/IntroScreen';
+import { UniverseSection } from './components/UniverseSection';
 import { BirthdayReveal } from './components/BirthdayReveal';
 import { MemoriesGallery } from './components/MemoriesGallery';
 import { PersonalLetter } from './components/PersonalLetter';
@@ -42,6 +43,7 @@ export function App() {
       <div className="min-h-dvh bg-[#FDF8F4] text-[#3B262B]">
         <main className="pb-20">
           <IntroScreen />
+          <UniverseSection />
           <BirthdayReveal />
           <MemoriesGallery />
           <PersonalLetter />
